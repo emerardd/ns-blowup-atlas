@@ -1,7 +1,10 @@
 import english from './en.json';
 
-let language='zh';
-try{language=localStorage.getItem('ns-atlas-language')==='en'?'en':'zh'}catch{}
+// /en/ and /zh/ state the language in the URL, so they win over the stored
+// preference; the root page falls back to whatever the visitor last chose.
+const routed=document.documentElement.dataset.initialLang;
+let language=routed==='en'?'en':'zh';
+if(!routed){try{language=localStorage.getItem('ns-atlas-language')==='en'?'en':'zh'}catch{}}
 const phrases=Object.keys(english).sort((a,b)=>b.length-a.length);
 const pattern=new RegExp(phrases.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 export function t(source){return language==='en'?source.replace(pattern,s=>english[s]):source}
@@ -27,10 +30,16 @@ function localize(root){
  localizeElement(root);const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode())localizeText(n);
  root.querySelectorAll('[aria-label],[title]').forEach(localizeElement);
 }
+// Swap the trailing /en/ or /zh/ in place. Deriving the prefix from the current
+// path keeps this correct under a project subpath as well as at a domain root.
+function syncUrl(){
+ try{const prefix=location.pathname.replace(/(?:en|zh)\/?$/,'').replace(/index\.html$/,'');
+ history.replaceState(null,'',prefix+language+'/'+location.search+location.hash)}catch{}
+}
 export function initLanguage(onChange){
  const button=document.createElement('button');button.id='language-switch';button.type='button';document.querySelector('header').append(button);
  function apply(){document.documentElement.lang=language==='en'?'en':'zh-CN';document.title=language==='en'?'The edge of flow · NS Atlas':'流动的边界 · NS Atlas';button.innerHTML=language==='en'?'<span>中文</span> / <b>EN</b>':'<b>中文</b> / <span>EN</span>';button.setAttribute('aria-label',language==='en'?'Switch to Chinese':'切换为英语');onChange();localize(document.body)}
- button.onclick=()=>{const state=window.__atlas?.getState();const intro=document.querySelector('#introduction');const introRatio=scrollY/intro.offsetHeight;language=language==='en'?'zh':'en';try{localStorage.setItem('ns-atlas-language',language)}catch{}apply();requestAnimationFrame(()=>{const start=intro.offsetHeight;const top=state?.narrative==='exhibit'?start+state.progress*(document.querySelector('.scroll-track').offsetHeight-innerHeight):state?.narrative==='outro'?document.querySelector('#conclusion').offsetTop:introRatio*start;window.scrollTo({top,behavior:'instant'});window.dispatchEvent(new Event('scroll'))})};
+ button.onclick=()=>{const state=window.__atlas?.getState();const intro=document.querySelector('#introduction');const introRatio=scrollY/intro.offsetHeight;language=language==='en'?'zh':'en';try{localStorage.setItem('ns-atlas-language',language)}catch{}syncUrl();apply();requestAnimationFrame(()=>{const start=intro.offsetHeight;const top=state?.narrative==='exhibit'?start+state.progress*(document.querySelector('.scroll-track').offsetHeight-innerHeight):state?.narrative==='outro'?document.querySelector('#conclusion').offsetTop:introRatio*start;window.scrollTo({top,behavior:'instant'});window.dispatchEvent(new Event('scroll'))})};
  apply();
  const observer=new MutationObserver(records=>{for(const r of records){if(r.type==='characterData')localizeText(r.target);else if(r.type==='attributes')localizeElement(r.target);else r.addedNodes.forEach(localize)}});
  observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['aria-label','title']});
