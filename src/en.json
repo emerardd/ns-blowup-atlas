@@ -183,5 +183,7 @@
  "流线、脉冲和材质是程序化艺术示意，并非论文完整解的数值模拟。形变经过视觉放大，粒子用于表示运动方向；示意参数的可调范围不代表完整证明对这些取值均成立。":"Streamlines, pulses and materials are procedural illustrations, not a simulation of the full solution. Geometry may be magnified and tracers indicate direction. Adjustable teaching parameters do not establish the proof for every displayed value.",
  "论文讨论的是带光滑外力的三维不可压缩 Navier–Stokes 构造：速度可在有限时间无界，而总动能保持有界。页面中的能量曲线描述涡核主导标度。":"The paper constructs a forced three-dimensional incompressible flow: speed can become unbounded in finite time while total kinetic energy remains bounded. The energy curve here describes leading core scaling.",
  "阅读官方说明":"Read the official announcement",
- "查看形式化仓库":"View the formalization"
+ "查看形式化仓库":"View the formalization",
+ "查看本站源码":"View this site's source",
+ "本站源码":"Source on GitHub"
 }
