@@ -1,0 +1,12 @@
+import {chromium} from '@playwright/test';
+import assert from 'node:assert/strict';
+const b=await chromium.launch({channel:'chrome',headless:true});
+const p=await b.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+await p.goto('http://127.0.0.1:5173/');await p.waitForFunction(()=>window.__atlas);
+await p.locator('#chapter-nav button').nth(6).click();await p.waitForFunction(()=>window.__atlas.getState().chapter===5);
+const widths=()=>p.locator('.signed-track i').evaluateAll(es=>es.map(e=>parseFloat(e.style.width)));
+await p.locator('#param-strength').fill('2');const low=await widths();
+await p.locator('#param-strength').fill('8');const high=await widths();
+assert.ok(Math.abs(high[0]/low[0]-4)<1e-9);assert.ok(Math.abs(high[1]/low[1]-4)<1e-9);assert.equal(high[3],low[3]);
+await p.locator('#param-correction').fill('0');const initial=await widths();await p.locator('#param-correction').fill('1');const final=await widths();assert.equal(initial[0],final[0]);assert.ok(final[3]<initial[3]/999);
+await b.close();console.log('PASS: L 2→8 grows transport and viscosity bars 4× on fixed axis; residual unaffected by L; k shrinks residual.');
