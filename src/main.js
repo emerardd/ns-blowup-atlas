@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import katex from 'katex';
 import '@fontsource-variable/manrope';
 import '@fontsource-variable/noto-sans-sc';
+import '@fontsource-variable/noto-serif-sc';
 import '@fontsource-variable/newsreader';
 import './style.css';
 import { t, initLanguage } from './i18n.js';

@@ -36,7 +36,7 @@
 /* Self-hosted bilingual typography; mathematical glyphs retain KaTeX fonts. */
 :root{font-family:'Manrope Variable','Noto Sans SC Variable',sans-serif;font-optical-sizing:auto}
 body{overflow-anchor:none}
-h1,h2,h3{font-family:'Noto Sans SC Variable','Manrope Variable',sans-serif;font-weight:450;letter-spacing:-.025em}
+h1,h2,h3{font-family:'Noto Serif SC Variable','Newsreader Variable',serif;font-weight:500;letter-spacing:.01em}.takeaways h3,.dialog-kicker,.intro-index{letter-spacing:0}
 .description,.intro-lead>p,.intro-question p,.takeaways p,.outro-context p{font-weight:400}
 .value{font-family:'Manrope Variable','Noto Sans SC Variable',sans-serif}
 #instruments svg text{font-family:'Manrope Variable','Noto Sans SC Variable',sans-serif}
