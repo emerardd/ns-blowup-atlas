@@ -6,8 +6,8 @@
 
 <table>
 <tr>
-<td align="center" width="50%"><img src="docs/chapter-02-inflow-stretch.gif" width="384" alt="第 2 幕：流体向内汇聚，同时沿轴向舒展的三维流线动画"></td>
-<td align="center" width="50%"><img src="docs/chapter-05-velocity-energy.gif" width="437" alt="第 5 幕：剩余时间趋近零时，示踪点加速、涡核收缩的三维流线动画"></td>
+<td align="center" width="50%"><img src="docs/chapter-02-inflow-stretch.gif" width="311" alt="第 2 幕：流体向内汇聚，同时沿轴向舒展的三维流线动画"></td>
+<td align="center" width="50%"><img src="docs/chapter-05-velocity-energy.gif" width="354" alt="第 5 幕：剩余时间趋近零时，示踪点加速、涡核收缩的三维流线动画"></td>
 </tr>
 <tr>
 <td align="center"><b>第 2 幕 · 向心与伸展</b><br><sub>向内汇聚为轴向流出腾出空间</sub></td>
