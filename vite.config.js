@@ -30,7 +30,8 @@ const copy = {
 
 function swapMeta(html, attr, key, value) {
   const re = new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(")`);
-  return html.replace(re, `$1${value}$2`);
+  const escaped = value.replace(/[&"<>]/g, char => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' })[char]);
+  return html.replace(re, (_, prefix, suffix) => prefix + escaped + suffix);
 }
 
 // `lang` picks the copy; `dir` is the output subdirectory ('' for the root page).
