@@ -4,6 +4,7 @@ const b=await chromium.launch({channel:'chrome',headless:true});
 const p=await b.newPage({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
 await p.goto('http://127.0.0.1:5173/');await p.waitForFunction(()=>window.__atlas);
 await p.locator('#chapter-nav button').nth(6).click();await p.waitForFunction(()=>window.__atlas.getState().chapter===5);
+await p.locator('#panel-toggle').click();await p.waitForSelector('.signed-track i');
 const widths=()=>p.locator('.signed-track i').evaluateAll(es=>es.map(e=>parseFloat(e.style.width)));
 await p.locator('#param-strength').fill('2');const low=await widths();
 await p.locator('#param-strength').fill('8');const high=await widths();

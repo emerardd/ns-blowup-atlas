@@ -185,5 +185,7 @@
  "阅读官方说明":"Read the official announcement",
  "查看形式化仓库":"View the formalization",
  "查看本站源码":"View this site's source",
- "本站源码":"Source on GitHub"
+ "本站源码":"Source on GitHub",
+ "展开测量图表":"Show measurements",
+ "收起测量图表":"Hide measurements"
 }

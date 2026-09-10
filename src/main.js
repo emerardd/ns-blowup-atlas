@@ -14,10 +14,10 @@ import { insight, number } from './insights.js';
 const $ = (s) => document.querySelector(s);
 const chapters = [
  {name:'流动的几何',title:'一场流动，<br>无数种可能。',desc:'沿着一缕流线进入涡旋。流体向内旋转，再沿轴向舒展。拖动模型，寻找属于你的观察角度。',formula:String.raw`\nabla\!\cdot u=0\qquad u=u_r e_r+u_\theta e_\theta+u_z e_z`,note:'几何与粒子均为艺术化示意。调节变量，观察旋转与伸展的关系。',params:[['twist','旋转与缠绕','ω',0.3,1.8,1,'舒缓','紧密'],['stretch','轴向伸展','s',0.65,1.6,1,'扁平','修长']]},
- {name:'向心与伸展',title:'向内汇聚，<br>向外舒展。',desc:'向心运动让旋转更加紧密；沿轴向的流出为它腾出空间。不可压缩的流体，始终在寻找出口。',formula:String.raw`\frac{1}{r}\frac{\partial(ru_r)}{\partial r}+\frac{\partial u_z}{\partial z}=0`,note:'收缩的涡核是空间区域，流体穿过它；并非同一团流体的体积被压缩。',params:[['inflow','向心程度','c',0,1,0.45,'展开','汇聚'],['stretch','轴向伸展','s',0.65,1.6,1.2,'扁平','修长']]},
- {name:'涡核集中',title:'更细的核心，<br>更快的流动。',desc:'越接近奇异时刻，强烈流动占据的空间越小。半径比轴向尺度收缩得更快，涡核变成一根细长的柱。',formula:String.raw`\ell_r\asymp\tau^{1/2},\quad \ell_z\asymp\tau^{1/2-h}`,note:'尺寸按标度变化；h 的取值只用于比较。橙色示踪点与尾迹表示运动方向，虚线保留起始轮廓。',params:[['exponent','剩余时间（对数）','τ',0,4,.35,'τ = 1','τ = 0.0001'],['h','尺度差异','h',0.001,0.009,0.006,'微弱','更明显']]},
- {name:'振荡脉冲',title:'微小的波动，<br>搬运动量。',desc:'拖动一个脉冲的生命周期：环带从平静到增强，再逐渐消退。波纹越变越密，平均通量随幅值的平方变化。',formula:String.raw`\langle w_r\rangle=0,\qquad\langle w_r w_\theta\rangle\ne0`,note:'波包与通量是简化教学模型。提高阻尼，观察脉冲的后半程更快衰减。',params:[['pulseTime','脉冲生命周期','v',0,1,.15,'出现','消退'],['viscosity','黏性阻尼','ν',0.1,1.5,0.55,'较弱','较强']]},
- {name:'速度与能量',title:'速度趋于无穷，<br>能量仍有边界。',desc:'将剩余时间 τ 向右拖到接近零：橙色示踪点加速，涡核缩小。右侧曲线同时显示速度上升、体积与涡核能量下降。',formula:String.raw`E_{\rm core}\asymp U^2V\asymp\tau^{1/2-3h}`,note:'拖动 τ：橙色示踪点加速，涡核收缩。播放过快时自动慢放并标明倍率。U²V 是涡核主导标度，并非总能量。',params:[['exponent','剩余时间（对数）','τ',0,4,.25,'τ = 1','τ = 0.0001'],['h','尺度差异','h',0.001,0.009,0.006,'微弱','更明显']]},
+ {name:'向心与伸展',title:'向内汇聚，<br>向外舒展。',desc:'向心运动让旋转更加紧密；沿轴向的流出为它腾出空间。不可压缩的流体，始终在寻找出口。',formula:String.raw`\frac{1}{r}\frac{\partial(ru_r)}{\partial r}+\frac{\partial u_z}{\partial z}=0`,note:'收缩的涡核是空间区域，流体穿过它；并非同一团流体的体积被压缩。',params:[['inflow','向心程度','c',0,1,0,'展开','汇聚'],['stretch','轴向伸展','s',0.65,1.6,1,'扁平','修长']]},
+ {name:'涡核集中',title:'更细的核心，<br>更快的流动。',desc:'越接近奇异时刻，强烈流动占据的空间越小。半径比轴向尺度收缩得更快，涡核变成一根细长的柱。',formula:String.raw`\ell_r\asymp\tau^{1/2},\quad \ell_z\asymp\tau^{1/2-h}`,note:'尺寸按标度变化；h 的取值只用于比较。橙色示踪点与尾迹表示运动方向，虚线保留起始轮廓。',params:[['exponent','剩余时间（对数）','τ',0,4,0,'τ = 1','τ = 0.0001'],['h','尺度差异','h',0.001,0.009,0.006,'微弱','更明显']]},
+ {name:'振荡脉冲',title:'微小的波动，<br>搬运动量。',desc:'拖动一个脉冲的生命周期：环带从平静到增强，再逐渐消退。波纹越变越密，平均通量随幅值的平方变化。',formula:String.raw`\langle w_r\rangle=0,\qquad\langle w_r w_\theta\rangle\ne0`,note:'波包与通量是简化教学模型。提高阻尼，观察脉冲的后半程更快衰减。',params:[['pulseTime','脉冲生命周期','v',0,1,0,'出现','消退'],['viscosity','黏性阻尼','ν',0.1,1.5,0.55,'较弱','较强']]},
+ {name:'速度与能量',title:'速度趋于无穷，<br>能量仍有边界。',desc:'将剩余时间 τ 向右拖到接近零：橙色示踪点加速，涡核缩小。右侧曲线同时显示速度上升、体积与涡核能量下降。',formula:String.raw`E_{\rm core}\asymp U^2V\asymp\tau^{1/2-3h}`,note:'拖动 τ：橙色示踪点加速，涡核收缩。播放过快时自动慢放并标明倍率。U²V 是涡核主导标度，并非总能量。',params:[['exponent','剩余时间（对数）','τ',0,4,0,'τ = 1','τ = 0.0001'],['h','尺度差异','h',0.001,0.009,0.006,'微弱','更明显']]},
  {name:'抵消与极限',title:'在无限之前，<br>看见平衡。',desc:'惯性、黏性与压力的贡献可以各自变大。构造的关键，是让它们精细抵消，留下光滑的外力。',formula:String.raw`f=\partial_tu+(u\cdot\nabla)u-\nu\Delta u+\nabla p`,note:'贡献条是有符号标量类比，长度共用尺度；不是实际 PDE 分量。有限次抵消不证明光滑性。',params:[['correction','修正完成度','k',0,1,0.8,'初始残差','逐层平衡'],['strength','各项贡献尺度','L',1,10,3,'较小','较大']]}
 ];
 const values=chapters.map(c=>Object.fromEntries(c.params.map(p=>[p[0],p[5]])));
@@ -25,6 +25,18 @@ let chapter=0, progress=0, narrative='intro', paused=matchMedia('(prefers-reduce
 const reduced=paused;
 let follow=false, playing=false, playbackClock=0;
 const instruments=document.createElement('section');instruments.id='instruments';instruments.setAttribute('aria-label','当前现象的同步测量');$('.exhibit').append(instruments);
+// The measurements start folded away so the sculpture keeps the whole scene box.
+// Opening them unfolds a sheet over the scene instead of taking a bite out of it.
+const dock=document.createElement('div');dock.className='instrument-dock';$('.exhibit').append(dock);
+const panelToggle=document.createElement('button');panelToggle.id='panel-toggle';panelToggle.type='button';panelToggle.setAttribute('aria-controls','instruments');
+dock.append(instruments,panelToggle);let panelOpen=false;
+function panelUI(){panelToggle.setAttribute('aria-expanded',String(panelOpen));panelToggle.innerHTML='<svg viewBox="0 0 22 12" aria-hidden="true"><polyline points="1,10 6,5.5 11,8 16,2 21,4.5"/></svg>'+(panelOpen?'收起测量图表':'展开测量图表')}
+function setPanel(open){if(panelOpen===open)return;panelOpen=open;panelToggle.classList.add('hinted');panelUI();updateLabels()}
+panelToggle.onclick=()=>setPanel(!panelOpen);panelUI();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&panelOpen&&!$('#about').open)setPanel(false)});
+// On a phone the sheet covers the sliders, so a tap anywhere else folds it back;
+// on a desktop the sliders stay clear of the panel and it is left alone.
+addEventListener('pointerdown',e=>{if(panelOpen&&!dock.contains(e.target)&&matchMedia('(max-width:800px)').matches)setPanel(false)},true);
 const experiment=document.createElement('div');experiment.className='experiment';experiment.innerHTML='<button id=play-experiment>播放本幕演变</button><button id=follow-view aria-pressed=false>跟随涡核放大</button><span id=motion-scale></span>';$('.exhibit').append(experiment);
 $('#follow-view').onclick=()=>{follow=!follow;$('#follow-view').setAttribute('aria-pressed',String(follow));$('#follow-view').textContent=follow?'返回固定视野':'跟随涡核放大';updateLabels()};
 $('#play-experiment').onclick=()=>{playing=!playing;if(playing){paused=false;pauseUI();const key=chapter===3?'pulseTime':chapter===5?'correction':'exponent';if(values[chapter][key]>=(key==='exponent'?3.99:.99))setValue(key,0)}$('#play-experiment').textContent=playing?'暂停本幕演变':'播放本幕演变'};
@@ -62,7 +74,7 @@ function setChapter(i){
  $('#next').innerHTML=i===5?'回顾核心结论 <span>↓</span>':'继续探索 <span>↓</span>';updateLabels();
 }
 function updateLabels(){
- const v=values[chapter];const analytic=chapter>=2;instruments.hidden=!analytic;experiment.hidden=!analytic;$('#follow-view').hidden=!(chapter===2||chapter===4);instruments.innerHTML=insight(chapter,v,follow);
+ const v=values[chapter];const analytic=chapter>=2;dock.hidden=!analytic;instruments.hidden=!panelOpen;experiment.hidden=!analytic;$('#follow-view').hidden=!(chapter===2||chapter===4);if(analytic&&panelOpen)instruments.innerHTML=insight(chapter,v,follow);
  if(chapter===2||chapter===4){const p=scales(v.exponent,v.h);$('#label-top').innerHTML=`轴长 ℓz<small>${number(p.length)} × 初始</small>`;$('#label-side').innerHTML=`半径 ℓr<small>${number(p.radius)} × 初始</small>`}
  else{$('#label-top').innerHTML=chapter===3?'波包成长 → 衰减<small>growth → decay</small>':'轴向流出<small>axial outflow</small>';$('#label-side').innerHTML=chapter===3?'两族振荡环带<small>quadratic momentum flux</small>':chapter===5?'红色扰动 = 残差示意<small>residual correction</small>':'径向流入<small>radial inflow</small>'}
 }
@@ -139,13 +151,20 @@ function initScene(){
  // Quiet axis and floor reference keep the sculpture legible in space.
  const axisGeo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-3.8,0),new THREE.Vector3(0,3.9,0)]);const axis=new THREE.Line(axisGeo,new THREE.LineBasicMaterial({color:0xb5c9cd,transparent:true,opacity:.38}));group.add(axis);
  const floor=new THREE.Mesh(new THREE.RingGeometry(.7,3.2,90),new THREE.MeshBasicMaterial({color:0xb6c9cf,transparent:true,opacity:.10,side:THREE.DoubleSide,depthWrite:false}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.7;scene.add(floor);
- function resize(){const w=host.clientWidth,h=host.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w/h<1?40:32;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(host);resize();
+ // One framing for every act. The scene box no longer changes with the act - the
+ // measurements unfold over it - so the camera fits the sculpture's bounding box
+ // into whatever box the breakpoint gives, as large as it goes without clipping.
+ const modelHalfWidth=3.45, modelHalfHeight=4.05;
+ function resize(){const w=host.clientWidth,h=host.clientHeight,aspect=w/h;renderer.setSize(w,h,false);camera.aspect=aspect;
+  const halfHeight=Math.max(modelHalfHeight,modelHalfWidth/aspect);
+  camera.fov=2*THREE.MathUtils.radToDeg(Math.atan(halfHeight/camera.position.distanceTo(orbit.target)));camera.updateProjectionMatrix()}
+ new ResizeObserver(resize).observe(host);resize();
  const clock=new THREE.Clock();let time=0,lastFrame=0,motionPhase=0,phaseRate=.035,slowdown=1,lastPanel=0;
  function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(clock.getDelta(),.05);if(!paused&&narrative==='exhibit')time+=dt;
  if(playing&&!paused){playbackClock+=dt;if(playbackClock>.045){const key=chapter===3?'pulseTime':chapter===5?'correction':'exponent';const max=key==='exponent'?4:1;setValue(key,Math.min(max,values[chapter][key]+playbackClock*max/12));playbackClock=0;if(values[chapter][key]>=max){playing=false;$('#play-experiment').textContent='重新播放本幕'}}}
  const v=values[chapter],scaling=chapter===2||chapter===4,p=scaling?scales(v.exponent,v.h):scales(0),wave=chapter===3?pulseAt(v.pulseTime,v.viscosity):{amplitude:0,wavelength:1};
  const zoom=scaling&&follow?1/p.radius:1;
- const target={twist:v.twist??(chapter===1?1.17:1),stretch:v.stretch??1,inflow:v.inflow??0,approach:0,pulse:wave.amplitude*1.4,viscosity:0.5,correction:chapter===5?v.correction:1,radialScale:p.radius*zoom,axialScale:p.length*zoom,waveDensity:1+2*(v.pulseTime??0)};
+ const target={twist:v.twist??1,stretch:v.stretch??1,inflow:v.inflow??0,approach:0,pulse:wave.amplitude*1.4,viscosity:0.5,correction:chapter===5?v.correction:1,radialScale:p.radius*zoom,axialScale:p.length*zoom,waveDensity:1+2*(v.pulseTime??0)};
  const ease=reduced?1:1-Math.exp(-dt*8);for(const key in target)uniforms[key].value=THREE.MathUtils.lerp(uniforms[key].value,target[key],ease);uniforms.phase.value=time;
  group.scale.setScalar(1/(1+Math.max(uniforms.stretch.value-1.1,0)*.8));group.rotation.y=THREE.MathUtils.lerp(group.rotation.y,progress*.5,ease);
  ghost.visible=scaling;ghost.rotation.copy(group.rotation);ghost.scale.set(follow?p.radius*zoom:1,follow?p.length*zoom:1,follow?p.radius*zoom:1);
@@ -159,7 +178,7 @@ function initScene(){
  if(now-lastPanel>100){$('#motion-scale').textContent=scaling?(slowdown>1.01?`运动慢放 ${number(slowdown)} 倍`:'运动倍率 1 ×')+' · '+(follow?`视野放大 ${number(zoom)} 倍`:'固定视野'):chapter===3?'拖动生命周期，或播放一次完整波包':chapter===5?'红色残差随修正缩小':'';lastPanel=now}
  orbit.update();renderer.render(scene,camera);lastFrame=now;
  }requestAnimationFrame(frame);
- window.__atlas={getState:()=>({chapter,narrative,progress,values:structuredClone(values),paused,playing,follow,phaseRate,slowdown,motionPhase,scales:scales(values[chapter].exponent??0,values[chapter].h??.006),renderScale:{radius:uniforms.radialScale.value,length:uniforms.axialScale.value},pulse:chapter===3?pulseAt(values[3].pulseTime,values[3].viscosity):null,balance:chapter===5?balanceAt(values[5].correction,values[5].strength):null,renderCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,lastFrame}),renderer};
+ window.__atlas={getState:()=>({chapter,narrative,progress,values:structuredClone(values),paused,playing,follow,panelOpen,phaseRate,slowdown,motionPhase,scales:scales(values[chapter].exponent??0,values[chapter].h??.006),renderScale:{radius:uniforms.radialScale.value,length:uniforms.axialScale.value},shape:{twist:uniforms.twist.value,stretch:uniforms.stretch.value,inflow:uniforms.inflow.value,pulse:uniforms.pulse.value,correction:uniforms.correction.value},frame:{pixelsPerUnit:host.clientHeight/(2*camera.position.distanceTo(orbit.target)*Math.tan(THREE.MathUtils.degToRad(camera.fov)/2))},pulse:chapter===3?pulseAt(values[3].pulseTime,values[3].viscosity):null,balance:chapter===5?balanceAt(values[5].correction,values[5].strength):null,renderCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,lastFrame}),renderer};
 }
 
 initLanguage(()=>selectTerm(selectedTerm));

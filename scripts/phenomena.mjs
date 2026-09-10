@@ -35,7 +35,16 @@ await chapterTo(page,3);await page.waitForFunction(()=>window.__atlas.getState()
 await chapterTo(page,5);await page.waitForFunction(()=>window.__atlas.getState().chapter===5);await page.locator('#param-correction').fill('0');const r0=(await state()).balance.residual;await page.locator('#param-correction').fill('1');assert.ok((await state()).balance.residual<r0/999);await page.screenshot({path:'artifacts/balance.png'});
 for(const height of [844,667]){
  await page.setViewportSize({width:390,height});
- for(const i of [2,3,4,5]){await chapterTo(page,i);await page.waitForFunction(i=>window.__atlas.getState().chapter===i,i);const note=await page.locator('#note').boundingBox(),panel=await page.locator('#instruments').boundingBox(),footer=await page.locator('footer').boundingBox();assert.ok(note.y+note.height<panel.y,`Note overlaps chart at ${height}px chapter ${i}: ${JSON.stringify({note,panel})}`);assert.ok(panel.y+panel.height<footer.y);}
+ for(const i of [2,3,4,5]){await chapterTo(page,i);await page.waitForFunction(i=>window.__atlas.getState().chapter===i,i);
+  const footer=await page.locator('footer').boundingBox(),toggle=await page.locator('#panel-toggle').boundingBox();
+  assert.equal(await page.locator('#instruments').isVisible(),false,`Chart must start folded at ${height}px chapter ${i}`);
+  assert.ok(toggle.y+toggle.height<footer.y,`Chart toggle overlaps the footer at ${height}px chapter ${i}`);
+  const folded=await page.evaluate(()=>window.__atlas.getState().frame.pixelsPerUnit);
+  await page.locator('#panel-toggle').click();
+  const panel=await page.locator('#instruments').boundingBox();
+  assert.ok(panel.y>0&&panel.y+panel.height<footer.y,`Unfolded chart escapes the screen at ${height}px chapter ${i}: ${JSON.stringify(panel)}`);
+  assert.equal(await page.evaluate(()=>window.__atlas.getState().frame.pixelsPerUnit),folded,'Unfolding the chart must not resize the sculpture');
+  await page.locator('#panel-toggle').click();}
  await chapterTo(page,4);await page.waitForFunction(()=>window.__atlas.getState().chapter===4);await page.screenshot({path:`artifacts/energy-mobile-${height}.png`});
 }
-assert.deepEqual(errors,[]);await browser.close();console.log('PASS: scale identities, visible speed increase, geometry contraction, explicit slow motion, follow view, evolution playback/pause, pulse lifecycle/damping, signed cancellation, mobile instrument layout.');
+assert.deepEqual(errors,[]);await browser.close();console.log('PASS: scale identities, visible speed increase, geometry contraction, explicit slow motion, follow view, evolution playback/pause, pulse lifecycle/damping, signed cancellation, folded charts that unfold in bounds without resizing the sculpture.');
