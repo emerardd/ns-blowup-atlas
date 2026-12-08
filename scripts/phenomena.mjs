@@ -1,20 +1,13 @@
 async function chapterTo(page,i){await page.evaluate(i=>{const start=document.querySelector('#introduction').offsetHeight;const duration=document.querySelector('.scroll-track').offsetHeight-innerHeight;window.scrollTo({top:start+i/5*duration,behavior:'instant'});window.dispatchEvent(new Event('scroll'));},i);await page.waitForFunction(i=>window.__atlas?.getState().chapter===i&&window.__atlas?.getState().narrative==='exhibit',i)}
-import { chromium } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
-import { scales, pulseAt, balanceAt } from '../src/physics.js';
+// Run the same numerical preflight as CI before the browser smoke test.
+execFileSync(process.execPath, ['--test', 'test/physics.test.mjs'], {
+  cwd: new URL('..', import.meta.url),
+  stdio: 'inherit',
+});
 
-for(const h of [.001,.006,.009]) {
- const a=scales(0,h),b=scales(4,h);
- assert.ok(b.speed>a.speed && b.volume<a.volume && b.energy<a.energy);
- assert.ok(Math.abs(b.energy-b.tau**(.5-3*h))<1e-12);
- assert.ok(b.radius<b.length);
-}
-assert.ok(pulseAt(.5,.55).amplitude>pulseAt(.1,.55).amplitude);
-assert.ok(pulseAt(.9,.55).amplitude<pulseAt(.5,.55).amplitude);
-assert.ok(pulseAt(.8,1.5).amplitude<pulseAt(.8,.1).amplitude);
-assert.ok(pulseAt(1,.55).amplitude<1e-12);
-for(const k of [0,.5,1])for(const L of [1,3,10]){const b=balanceAt(k,L);assert.ok(Math.abs(b.transport+b.viscosity+b.pressure-b.residual)<1e-12)}
-
+const { chromium } = await import('@playwright/test');
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const page=await browser.newPage({viewport:{width:1440,height:1000}});
 const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});

@@ -23,6 +23,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: npm test
       - run: npm ci
       - run: npm run build
       - uses: actions/configure-pages@v5
